@@ -66,7 +66,7 @@
   function kacheln() {
     return '<div class="kacheln">' + OBJEKTE.map(function (o) {
       return '<label class="kachel"><input type="radio" name="objekt" value="' + o[0] + '"' + (daten.objekt === o[0] ? ' checked' : '') + '>' +
-        '<span><svg viewBox="0 0 256 256" aria-hidden="true">' + SYMBOLE[o[0]] + '</svg>' + esc(o[1]) + '</span></label>';
+        '<span><svg viewBox="0 0 256 256" aria-hidden="true">' + SYMBOLE[o[0]] + '</svg><b>' + esc(o[1]).replace('/', '/<wbr>').replace(/(familien|Eigentums)(?=haus|wohnung)/, '$1&shy;') + '</b></span></label>';
     }).join('') + '</div>';
   }
 
